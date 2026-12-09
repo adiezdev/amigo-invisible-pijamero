@@ -1,6 +1,6 @@
-# 🌙 Amigo Invisible Pijamero
+# 🎄 Amigo Invisible Pijamero
 
-Web para organizar un amigo invisible donde el regalo es un pijama.
+Web para organizar el amigo invisible de la cena de Navidad, donde el regalo es un pijama.
 
 ## Cómo se usa
 

@@ -136,7 +136,7 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="moon">🌙</div>
+    <div class="moon">🎄</div>
     <h1>Amigo Invisible Pijamero</h1>
     <p>Este año el regalo es un pijama 🧦✨</p>
   </header>
@@ -146,19 +146,19 @@
     <div class="card">
       <h2>1. El evento</h2>
       <label for="ev-name">Nombre del evento</label>
-      <input id="ev-name" placeholder="Fiesta de pijamas 2026" value="Fiesta de pijamas 2026">
+      <input id="ev-name" placeholder="Cena de Navidad 2026" value="Cena de Navidad 2026">
       <div class="row">
         <div>
           <label for="ev-budget">Presupuesto</label>
           <input id="ev-budget" placeholder="25 €" value="25 €">
         </div>
         <div>
-          <label for="ev-date">Día del intercambio</label>
+          <label for="ev-date">Día de la cena</label>
           <input id="ev-date" type="date">
         </div>
       </div>
       <label for="ev-note">Nota para todos (opcional)</label>
-      <textarea id="ev-note" rows="2" placeholder="Venid todos en pijama. ¡Habrá chocolate caliente!"></textarea>
+      <textarea id="ev-note" rows="2" placeholder="Los regalos se dan en el postre. ¡Traedlo bien envuelto!"></textarea>
     </div>
 
     <div class="card">
@@ -209,12 +209,12 @@
         <li>🤫 No le digas a nadie quién te ha tocado.</li>
         <li>👕 El regalo es un pijama (o algo para dormir a gusto: calcetines, antifaz, zapatillas…).</li>
         <li>💸 Respeta el presupuesto.</li>
-        <li>🛌 El día del intercambio, ¡todos en pijama!</li>
+        <li>🎄 Los regalos se dan en la cena de Navidad, ¡tráelo envuelto!</li>
       </ul>
     </div>
   </section>
 
-  <footer>Hecho con cariño y mucho sueño 💤</footer>
+  <footer>Feliz Navidad y felices sueños 💤</footer>
 </div>
 
 <script>
@@ -282,7 +282,7 @@
       if (data.t) facts.push(`<div><span>Talla:</span> <strong>${esc(data.t)}</strong></div>`);
       if (data.p) facts.push(`<div><span>Le gustan:</span> ${esc(data.p)}</div>`);
       if (data.b) facts.push(`<div><span>Presupuesto:</span> ${esc(data.b)}</div>`);
-      if (data.f) facts.push(`<div><span>Intercambio:</span> ${esc(formatDate(data.f))}</div>`);
+      if (data.f) facts.push(`<div><span>Se da en la cena:</span> ${esc(formatDate(data.f))}</div>`);
       if (data.n) facts.push(`<div><span>Nota:</span> ${esc(data.n)}</div>`);
       $("#facts").innerHTML = facts.join("");
       if (!facts.length) $("#facts").classList.add("hidden");
@@ -363,7 +363,7 @@
       const r = people[pairs[i]];
       const token = encode({ e: ev.name, b: ev.budget, f: ev.date, n: ev.note, g: giver.name, r: r.name, t: r.size, p: r.likes });
       const url = `${base}?d=${token}`;
-      const msg = `🌙 ¡Hola ${giver.name}! Ya está hecho el sorteo del amigo invisible pijamero "${ev.name}". Abre este enlace para ver a quién le regalas un pijama (¡no se lo digas a nadie!): ${url}`;
+      const msg = `🎄 ¡Hola ${giver.name}! Ya está hecho el sorteo del amigo invisible de pijamas "${ev.name}". Abre este enlace para ver a quién le regalas un pijama (¡no se lo digas a nadie!): ${url}`;
       const row = document.createElement("div");
       row.className = "link-row";
       row.innerHTML = `<strong>${esc(giver.name)}</strong>
