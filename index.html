@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo Invisible Pijamero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #1f2350;
+    --night-2: #2b3170;
+    --cream: #fff8ec;
+    --ink: #2a2540;
+    --muted: #6b6585;
+    --pink: #ff8fb1;
+    --pink-dark: #e86592;
+    --mint: #8fe3cf;
+    --yellow: #ffd66b;
+    --card: #ffffff;
+    --line: #ece4f5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Fredoka", system-ui, sans-serif;
+    color: var(--ink);
+    background-color: var(--night);
+    background-image:
+      radial-gradient(circle at 12% 18%, #fff 1.5px, transparent 2px),
+      radial-gradient(circle at 78% 9%, #fff 1px, transparent 1.5px),
+      radial-gradient(circle at 55% 30%, #fff 1.2px, transparent 2px),
+      radial-gradient(circle at 90% 45%, #fff 1.5px, transparent 2px),
+      radial-gradient(circle at 25% 60%, #fff 1px, transparent 1.5px),
+      radial-gradient(circle at 70% 80%, #fff 1.3px, transparent 2px),
+      linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 32px 16px 64px; }
+  header { text-align: center; color: var(--cream); margin-bottom: 24px; }
+  .moon { font-size: 56px; line-height: 1; display: inline-block; animation: float 4s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-8px) rotate(-6deg); } }
+  h1 { font-size: clamp(28px, 7vw, 40px); margin: 8px 0 4px; font-weight: 700; }
+  header p { margin: 0; opacity: .8; }
+
+  .card {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 24px 20px;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* rayas de pijama en el borde superior */
+  .card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 10px;
+    background: repeating-linear-gradient(90deg, var(--pink) 0 14px, var(--cream) 14px 28px, var(--mint) 28px 42px, var(--cream) 42px 56px);
+  }
+  h2 { margin: 6px 0 14px; font-size: 21px; font-weight: 600; }
+  label { display: block; font-size: 14px; color: var(--muted); margin: 12px 0 4px; }
+  input, textarea, select {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+    padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: #fdfbff;
+  }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--pink); }
+  textarea { resize: vertical; min-height: 44px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .person {
+    border: 2px dashed var(--line); border-radius: 16px; padding: 12px; margin-top: 12px;
+    display: grid; grid-template-columns: 1fr 96px 36px; gap: 8px; align-items: start;
+  }
+  .person .full { grid-column: 1 / 3; }
+  .person input, .person select, .person textarea { padding: 8px 10px; }
+  .icon-btn {
+    width: 36px; height: 40px; border: none; border-radius: 10px; background: #fbe9f0;
+    color: var(--pink-dark); font-size: 18px; cursor: pointer;
+  }
+
+  button.main, a.main {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: inherit; font-weight: 600; font-size: 17px; text-decoration: none;
+    border: none; border-radius: 14px; padding: 13px 20px; cursor: pointer;
+    background: var(--pink); color: #fff; box-shadow: 0 4px 0 var(--pink-dark);
+    transition: transform .08s;
+  }
+  button.main:active, a.main:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--pink-dark); }
+  button.ghost {
+    font: inherit; font-size: 15px; border: 2px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 12px; padding: 9px 14px; cursor: pointer;
+  }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .hint { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+  .error { color: var(--pink-dark); font-weight: 500; margin-top: 10px; }
+
+  .link-row {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 12px 0; border-bottom: 1px solid var(--line);
+  }
+  .link-row:last-child { border-bottom: none; }
+  .link-row strong { flex: 1 1 140px; }
+  .link-row button, .link-row a {
+    font: inherit; font-size: 14px; border-radius: 10px; padding: 7px 12px; cursor: pointer;
+    border: 2px solid var(--line); background: #fff; color: var(--ink); text-decoration: none;
+  }
+  .link-row a.wa { background: #25d366; border-color: #25d366; color: #fff; }
+
+  /* Pantalla de revelar */
+  .reveal { text-align: center; }
+  .gift {
+    font-size: 110px; line-height: 1; cursor: pointer; border: none; background: none;
+    animation: wiggle 1.6s ease-in-out infinite; display: inline-block; padding: 10px;
+  }
+  @keyframes wiggle { 0%,100% { transform: rotate(0) } 20% { transform: rotate(-8deg) } 40% { transform: rotate(8deg) } 60% { transform: rotate(-4deg) } }
+  .result { display: none; }
+  .result.show { display: block; animation: pop .5s ease-out; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+  .target-name {
+    font-size: clamp(34px, 10vw, 52px); font-weight: 700; color: var(--pink-dark); margin: 6px 0 12px;
+  }
+  .facts { text-align: left; background: #fdf6fa; border-radius: 16px; padding: 14px 16px; margin-top: 12px; }
+  .facts div { margin: 6px 0; }
+  .facts span { color: var(--muted); }
+  .rules { text-align: left; }
+  .rules li { margin: 6px 0; }
+  .hidden { display: none !important; }
+  footer { text-align: center; color: var(--cream); opacity: .6; font-size: 13px; margin-top: 24px; }
+
+  @media (max-width: 480px) {
+    .row { grid-template-columns: 1fr; }
+    .person { grid-template-columns: 1fr 80px 36px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="moon">🌙</div>
+    <h1>Amigo Invisible Pijamero</h1>
+    <p>Este año el regalo es un pijama 🧦✨</p>
+  </header>
+
+  <!-- ============ MODO ORGANIZADOR ============ -->
+  <section id="organizer">
+    <div class="card">
+      <h2>1. El evento</h2>
+      <label for="ev-name">Nombre del evento</label>
+      <input id="ev-name" placeholder="Fiesta de pijamas 2026" value="Fiesta de pijamas 2026">
+      <div class="row">
+        <div>
+          <label for="ev-budget">Presupuesto</label>
+          <input id="ev-budget" placeholder="25 €" value="25 €">
+        </div>
+        <div>
+          <label for="ev-date">Día del intercambio</label>
+          <input id="ev-date" type="date">
+        </div>
+      </div>
+      <label for="ev-note">Nota para todos (opcional)</label>
+      <textarea id="ev-note" rows="2" placeholder="Venid todos en pijama. ¡Habrá chocolate caliente!"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>2. Los participantes</h2>
+      <p class="hint">Apunta a cada persona con su talla y qué pijama le gusta. Esto es lo que verá quien le tenga que regalar.</p>
+      <div id="people"></div>
+      <div class="actions">
+        <button class="ghost" id="add-person" type="button">+ Añadir persona</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. ¡Sorteo!</h2>
+      <p class="hint">Se crea un enlace secreto para cada persona. Tú se lo mandas por WhatsApp y solo esa persona ve a quién le toca. Nadie sabe el resultado completo, ni tú.</p>
+      <div class="actions">
+        <button class="main" id="draw" type="button">🎲 Hacer el sorteo</button>
+      </div>
+      <p class="error hidden" id="draw-error"></p>
+    </div>
+
+    <div class="card hidden" id="links-card">
+      <h2>4. Manda los enlaces</h2>
+      <p class="hint">No abras los enlaces de los demás o te harás spoiler 🙈</p>
+      <div id="links"></div>
+      <div class="actions">
+        <button class="ghost" id="redo" type="button">Repetir sorteo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MODO PARTICIPANTE ============ -->
+  <section id="participant" class="hidden">
+    <div class="card reveal">
+      <h2 id="hello"></h2>
+      <p class="hint" id="tap-hint">Toca el regalo para descubrir a quién le regalas el pijama</p>
+      <button class="gift" id="gift" type="button" aria-label="Abrir regalo">🎁</button>
+
+      <div class="result" id="result">
+        <p>Te ha tocado regalarle un pijama a…</p>
+        <div class="target-name" id="target"></div>
+        <div class="facts" id="facts"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Las normas pijameras</h2>
+      <ul class="rules">
+        <li>🤫 No le digas a nadie quién te ha tocado.</li>
+        <li>👕 El regalo es un pijama (o algo para dormir a gusto: calcetines, antifaz, zapatillas…).</li>
+        <li>💸 Respeta el presupuesto.</li>
+        <li>🛌 El día del intercambio, ¡todos en pijama!</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Hecho con cariño y mucho sueño 💤</footer>
+</div>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const SIZES = ["XS", "S", "M", "L", "XL", "XXL", "Niño/a"];
+
+  // ---- Codificar/decodificar el enlace secreto (no es cifrado, solo para que no se lea a simple vista) ----
+  const encode = (obj) => {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let bin = ""; bytes.forEach((b) => (bin += String.fromCharCode(b)));
+    return btoa(bin).split("").reverse().join("").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  };
+  const decode = (str) => {
+    let s = str.replace(/-/g, "+").replace(/_/g, "/").split("").reverse().join("");
+    while (s.length % 4) s += "=";
+    const bin = atob(s);
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  };
+
+  // ---- Sorteo: nadie se toca a sí mismo ----
+  const shuffle = (arr) => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  // Hace una cadena circular aleatoria: A→B→C→…→A. Así nunca te toca tú mismo.
+  const draw = (people) => {
+    const order = shuffle(people.map((_, i) => i));
+    const result = {};
+    order.forEach((giver, k) => { result[giver] = order[(k + 1) % order.length]; });
+    return result;
+  };
+
+  const formatDate = (iso) => {
+    if (!iso) return "";
+    const d = new Date(iso + "T12:00:00");
+    return d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+  };
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // ================= MODO PARTICIPANTE =================
+  const params = new URLSearchParams(location.search);
+  if (params.get("d")) {
+    $("#organizer").classList.add("hidden");
+    $("#participant").classList.remove("hidden");
+    let data;
+    try { data = decode(params.get("d")); } catch (e) {
+      $("#hello").textContent = "Este enlace no funciona 😴";
+      $("#tap-hint").textContent = "Pídele a quien organiza que te lo vuelva a mandar.";
+      $("#gift").classList.add("hidden");
+      return;
+    }
+    document.title = `${data.e} · Amigo Invisible`;
+    $("#hello").textContent = `¡Hola, ${data.g}! 🌟`;
+    $("#gift").addEventListener("click", () => {
+      $("#gift").classList.add("hidden");
+      $("#tap-hint").classList.add("hidden");
+      $("#target").textContent = data.r;
+      const facts = [];
+      if (data.t) facts.push(`<div><span>Talla:</span> <strong>${esc(data.t)}</strong></div>`);
+      if (data.p) facts.push(`<div><span>Le gustan:</span> ${esc(data.p)}</div>`);
+      if (data.b) facts.push(`<div><span>Presupuesto:</span> ${esc(data.b)}</div>`);
+      if (data.f) facts.push(`<div><span>Intercambio:</span> ${esc(formatDate(data.f))}</div>`);
+      if (data.n) facts.push(`<div><span>Nota:</span> ${esc(data.n)}</div>`);
+      $("#facts").innerHTML = facts.join("");
+      if (!facts.length) $("#facts").classList.add("hidden");
+      $("#result").classList.add("show");
+    });
+    return;
+  }
+
+  // ================= MODO ORGANIZADOR =================
+  const peopleEl = $("#people");
+  const STORE = "amigo-pijamero-v1";
+
+  const addPerson = (p = {}) => {
+    const div = document.createElement("div");
+    div.className = "person";
+    div.innerHTML = `
+      <input class="p-name" placeholder="Nombre" value="${esc(p.name)}">
+      <select class="p-size" aria-label="Talla">
+        <option value="">Talla</option>
+        ${SIZES.map((s) => `<option ${p.size === s ? "selected" : ""}>${s}</option>`).join("")}
+      </select>
+      <button class="icon-btn" type="button" aria-label="Quitar">✕</button>
+      <textarea class="p-likes full" rows="1" placeholder="Le gustan… (ej: de franela, con estampado de gatos, nada de rosa)">${esc(p.likes)}</textarea>`;
+    div.querySelector(".icon-btn").onclick = () => { div.remove(); save(); };
+    div.addEventListener("input", save);
+    peopleEl.appendChild(div);
+  };
+
+  const readPeople = () => [...peopleEl.querySelectorAll(".person")].map((d) => ({
+    name: d.querySelector(".p-name").value.trim(),
+    size: d.querySelector(".p-size").value,
+    likes: d.querySelector(".p-likes").value.trim(),
+  }));
+
+  const readEvent = () => ({
+    name: $("#ev-name").value.trim() || "Amigo Invisible",
+    budget: $("#ev-budget").value.trim(),
+    date: $("#ev-date").value,
+    note: $("#ev-note").value.trim(),
+  });
+
+  function save() {
+    try { localStorage.setItem(STORE, JSON.stringify({ event: readEvent(), people: readPeople() })); } catch (e) {}
+  }
+  function load() {
+    try { return JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) { return null; }
+  }
+
+  const saved = load();
+  if (saved) {
+    $("#ev-name").value = saved.event.name || "";
+    $("#ev-budget").value = saved.event.budget || "";
+    $("#ev-date").value = saved.event.date || "";
+    $("#ev-note").value = saved.event.note || "";
+    (saved.people.length ? saved.people : [{}, {}, {}]).forEach(addPerson);
+  } else {
+    [{}, {}, {}].forEach(addPerson);
+  }
+  ["#ev-name", "#ev-budget", "#ev-date", "#ev-note"].forEach((s) => $(s).addEventListener("input", save));
+  $("#add-person").onclick = () => { addPerson(); save(); peopleEl.lastElementChild.querySelector(".p-name").focus(); };
+
+  const showError = (msg) => { const e = $("#draw-error"); e.textContent = msg; e.classList.remove("hidden"); };
+
+  const doDraw = () => {
+    $("#draw-error").classList.add("hidden");
+    const people = readPeople().filter((p) => p.name);
+    if (people.length < 3) return showError("Necesitas al menos 3 personas para que tenga gracia 😉");
+    const names = people.map((p) => p.name.toLowerCase());
+    if (new Set(names).size !== names.length) return showError("Hay nombres repetidos. Ponles apellido o apodo para distinguirlos.");
+
+    const ev = readEvent();
+    const pairs = draw(people);
+    const base = location.origin + location.pathname;
+    const linksEl = $("#links");
+    linksEl.innerHTML = "";
+
+    people.forEach((giver, i) => {
+      const r = people[pairs[i]];
+      const token = encode({ e: ev.name, b: ev.budget, f: ev.date, n: ev.note, g: giver.name, r: r.name, t: r.size, p: r.likes });
+      const url = `${base}?d=${token}`;
+      const msg = `🌙 ¡Hola ${giver.name}! Ya está hecho el sorteo del amigo invisible pijamero "${ev.name}". Abre este enlace para ver a quién le regalas un pijama (¡no se lo digas a nadie!): ${url}`;
+      const row = document.createElement("div");
+      row.className = "link-row";
+      row.innerHTML = `<strong>${esc(giver.name)}</strong>
+        <button type="button">Copiar enlace</button>
+        <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">WhatsApp</a>`;
+      row.querySelector("button").onclick = async (e) => {
+        try { await navigator.clipboard.writeText(msg); e.target.textContent = "¡Copiado!"; }
+        catch { prompt("Copia este mensaje:", msg); }
+      };
+      linksEl.appendChild(row);
+    });
+    $("#links-card").classList.remove("hidden");
+    $("#links-card").scrollIntoView({ behavior: "smooth" });
+  };
+
+  $("#draw").onclick = doDraw;
+  $("#redo").onclick = () => {
+    if (confirm("Si repites el sorteo, los enlaces anteriores seguirán funcionando con el resultado viejo. ¿Seguro?")) doDraw();
+  };
+})();
+</script>
+</body>
+</html>
